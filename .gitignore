@@ -1,0 +1,22 @@
+# Build & cache (Flutter / Android / Python)
+build/
+.dart_tool/
+.gradle/
+.kotlin/
+.idea/
+.mplconfig/
+__pycache__/
+*.pyc
+*.apk
+*.aab
+*.iml
+local.properties
+.flutter-plugins-dependencies
+Generated.xcconfig
+flutter_export_environment.sh
+ephemeral/
+
+# Arquivos locais / OS
+.DS_Store
+Thumbs.db
+*.log
