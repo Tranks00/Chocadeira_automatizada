@@ -531,13 +531,13 @@ void resetarContadorDiario() {
 
 /**
  * Controle de rolagem dos ovos:
- * - Inicia somente após 24h (Dia 2+)
- * - A cada 6 horas, aciona o motor por 10 segundos
- * - Desativado automaticamente a partir do Dia 23
+ * - Inicia no Dia 1 (após as primeiras 24h completas)
+ * - A cada 8 horas, aciona o motor por 10 segundos
+ * - Desativado automaticamente a partir do Dia 19
  */
 void controleRolagem(unsigned long agora) {
-  // Bloqueia rolagem nas primeiras 24h (ovos estabilizando)
-  if (incubationDay < 2) {
+  // Bloqueia rolagem apenas nas primeiras 24h (Dia 0 — ovos estabilizando)
+  if (incubationDay < 1) {
     if (motorState) {
       setMotor(false);
     }
