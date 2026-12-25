@@ -629,11 +629,9 @@ class FirebaseService {
   }
 
   /// Retorna todas as datas de início de ciclos (histórico + atual),
-  /// ordenadas da mais antiga para a mais recente.
   /// ordenadas da mais antiga para a mais recente e sem duplicatas por dia.
   Future<List<DateTime>> getCycleStartDates() async {
     if (!_firebaseAvailable) return [];
-    final dates = <DateTime>[];
     final datesByDay = <String, DateTime>{};
     String dayKey(DateTime d) =>
         '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -648,7 +646,6 @@ class FirebaseService {
         final raw = Map<String, dynamic>.from(histSnap.value as Map);
         for (final v in raw.values) {
           final d = _parseDate(v as String);
-          if (d != null) dates.add(d);
           if (d != null) {
             datesByDay[dayKey(d)] = DateTime(d.year, d.month, d.day);
           }
@@ -663,14 +660,12 @@ class FirebaseService {
         final d = _parseDate(currentSnap.value as String);
         if (d != null) {
           _cachedStartDate = d;
-          dates.add(d);
           datesByDay[dayKey(d)] = DateTime(d.year, d.month, d.day);
         }
       }
     } catch (e) {
       debugPrint('FirebaseService: Erro lendo histórico de ciclos: $e');
     }
-    dates.sort();
     final dates = datesByDay.values.toList()..sort();
     return dates;
   }

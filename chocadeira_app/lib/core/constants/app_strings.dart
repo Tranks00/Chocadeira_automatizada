@@ -17,7 +17,7 @@ class AppStrings {
   static const String humidity       = 'Umidade';
   static const String incubationDay  = 'Dia de Incubação';
   static const String daysOf21       = 'dias de 23';
-  static const String actuators      = 'Atuadores';
+  static const String actuators      = 'Atuadores (Comando)';
   static const String lamp1          = 'Lâmpada 1';
   static const String lamp2          = 'Lâmpada 2';
   static const String fan            = 'Ventilador';

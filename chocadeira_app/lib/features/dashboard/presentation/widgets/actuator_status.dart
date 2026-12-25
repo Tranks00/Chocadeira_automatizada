@@ -17,6 +17,8 @@ class ActuatorStatus extends StatelessWidget {
       children: [
         Text(
           AppStrings.actuators.toUpperCase(),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             color: AppColors.textSecondary,
             fontSize: 11,
